@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoSnapHub - Roblox Scripts</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Yağmur Efekti -->
+    <div class="rain" id="rain"></div>
+    
+    <div class="container">
+        <header class="header">
+            <h1 class="logo">NEOSNAPHUB</h1>
+            <p class="subtitle">The largest collection of scripts, tools, and resources for Roblox</p>
+            
+            <!-- Search Bar -->
+            <div class="search-container">
+                <input type="text" id="searchInput" class="search-bar" placeholder="🔍 Search for the will..." onkeyup="searchScripts()">
+            </div>
+            
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('scripts')">Scripts</button>
+                <button class="tab" onclick="switchTab('obf')">Obf</button>
+            </div>
+        </header>
+
+        <!-- Scripts Section -->
+        <div id="scripts-section" class="content">
+            <div class="scripts-grid" id="scriptsGrid"></div>
+        </div>
+
+        <!-- Obfuscator Section -->
+        <div id="obf-section" class="content" style="display: none;">
+            <h2>XanteObf - Advanced Lua Obfuscator</h2>
+            <p style="text-align: center; color: #888; margin-bottom: 20px;">10 Layer Protection System</p>
+            <div class="protection-info" style="text-align: center; margin-bottom: 30px; padding: 15px; background: rgba(102, 126, 234, 0.1); border-radius: 10px; border: 1px solid rgba(102, 126, 234, 0.3);">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; font-size: 0.85rem; color: #aaa;">
+                    <div>✓ String Encryption</div>
+                    <div>✓ Variable Mangling</div>
+                    <div>✓ Number Obfuscation</div>
+                    <div>✓ Control Flow</div>
+                    <div>✓ Dead Code Injection</div>
+                    <div>✓ Function Wrapping</div>
+                    <div>✓ String Splitting</div>
+                    <div>✓ Constant Folding</div>
+                    <div>✓ Proxy Protection</div>
+                    <div>✓ Junk Code</div>
+                </div>
+            </div>
+            <div class="obf-container">
+                <div class="obf-panel">
+                    <h3>Input Code</h3>
+                    <textarea id="inputCode" class="obf-textarea" placeholder="Paste your Lua code here..."></textarea>
+                </div>
+                <div class="obf-panel">
+                    <h3>Obfuscated Code</h3>
+                    <textarea id="outputCode" class="obf-textarea" placeholder="Obfuscated code will appear here..." readonly></textarea>
+                </div>
+            </div>
+            <button class="obf-button" onclick="obfuscateCode()">🔒 Obfuscate</button>
+            <button class="copy-btn script-btn" onclick="copyObfuscated()" style="width: 100%; margin-top: 15px;">📋 Copy Obfuscated Code</button>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" class="modal" style="display: none;" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="close-btn" onclick="closeModal()">✕</button>
+            <h2 id="modalTitle"></h2>
+            <p class="modal-desc" id="modalDesc"></p>
+            
+            <div class="code-box">
+                <pre id="modalCode"></pre>
+            </div>
+
+            <div class="button-group">
+                <button class="copy-btn script-btn" onclick="copyScript()">📋 COPY SCRIPT</button>
+                <button class="copy-btn key-btn" onclick="copyKey()">🔑 COPY KEY</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/data.js"></script>
+    <script src="scripts/obfuscator.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
